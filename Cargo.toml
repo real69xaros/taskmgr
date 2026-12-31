@@ -1,0 +1,27 @@
+[package]
+name = "taskmgr"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "wayland", "x11"] }
+libc = "0.2"
+nvml-wrapper = "0.13"
+resvg = { version = "0.51", default-features = false, features = ["raster-images"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 1
+
+# quick iteration builds
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+opt-level = 2
